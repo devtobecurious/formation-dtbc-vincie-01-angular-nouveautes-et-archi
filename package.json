@@ -2,10 +2,14 @@
   "name": "lor-manage-journey",
   "version": "0.0.0",
   "scripts": {
+    "build:libs:design-system": "ng build design-system",
+    "build:libs": "npm run build:libs:design-system",
     "ng": "ng",
-    "start": "ng serve",
-    "build": "ng build",
-    "watch": "ng build --watch --configuration development",
+    "prestart": "npm run build:libs",
+    "start": "ng serve -o  --port=4201",
+    "prebuild": "npm run build:libs",
+    "build": "ng build main-app",
+    "watch": "ng build main-app --watch --configuration development",
     "test": "ng test"
   },
   "private": true,
@@ -21,9 +25,16 @@
     "tslib": "^2.3.0"
   },
   "devDependencies": {
+    "@angular/build": "^21.2.12",
     "@angular/cli": "^21.2.12",
     "@angular/compiler-cli": "^21.2.0",
+    "@tailwindcss/postcss": "^4.1.12",
+    "jsdom": "^28.0.0",
+    "ng-packagr": "^21.2.0",
+    "postcss": "^8.5.3",
     "prettier": "^3.8.1",
-    "typescript": "~5.9.2"
+    "tailwindcss": "^4.1.12",
+    "typescript": "~5.9.2",
+    "vitest": "^4.0.8"
   }
 }
