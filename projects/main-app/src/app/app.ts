@@ -1,5 +1,5 @@
 import { AsyncPipe, DatePipe } from '@angular/common';
-import { Component, computed, DoCheck, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, DoCheck, effect, inject, OnInit, signal, untracked } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { DesignSystem } from 'design-system';
 import { delay, of } from 'rxjs';
@@ -14,14 +14,19 @@ import { Journey } from './features/journey/models/journey';
 })
 export class App implements DoCheck, OnInit {
   protected readonly title = signal('main-app');
+  protected readonly isLoading = signal(true);
   protected readonly majTitle = computed(() => this.title().toUpperCase());
 
   ngDoCheck(): void {
 
   }
 
+  private readonly monEffet = effect(() => {
+    console.log('Effet déclenché, title is now:', this.isLoading() +  untracked(this.title) + ' - ' + this.majTitle());
+  });
+
   ngOnInit(): void {
-    const value = this.title();
+    const value = this.title(); // attention, on ne récupère que la valeur intial, pas de mise à jour // ce n'est pas un subscribe
 
     setTimeout(() => {
      // this.title.set('A frodo journey');

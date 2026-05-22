@@ -1,0 +1,8 @@
+@let items = temporalyVillages()();
+@let itemsLS = temporalyVillagesLS();
+
+@for (item of items; track item.id) {
+  <div>{{item.name}}</div>
+}
+
+<button (click)="addNewVillage()">Add new one</button>

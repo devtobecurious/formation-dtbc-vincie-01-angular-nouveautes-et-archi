@@ -1,0 +1,10 @@
+@let stepsList = steps();
+
+@for(step of stepsList; track step.id) {
+  <div>
+    {{ step.title}}
+  </div>
+}
+@empty {
+  <i>Aucun élément (patientez)</i>
+}
