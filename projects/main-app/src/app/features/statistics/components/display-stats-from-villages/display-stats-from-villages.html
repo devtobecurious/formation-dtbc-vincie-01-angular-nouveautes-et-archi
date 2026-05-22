@@ -1,0 +1,11 @@
+@let loading = statsResourceO.isLoading();
+@let items = statsResourceO.value();
+@let errors = statsResourceO.error();
+
+@if(loading) {
+  <i>Spinner</i>
+}
+
+@for (item of items; track item) {
+  <div>{{item.month }}</div>
+}

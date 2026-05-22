@@ -1,0 +1,13 @@
+<form [formRoot]="villageForm">
+
+  <input type="text" [formField]="villageForm.name">
+  <input type="number" [formField]="villageForm.nbPerson">
+
+  @if(villageForm.nbPerson().errors().length > 0) {
+    @for (item of villageForm.nbPerson().errors(); track item) {
+      {{ item.message }}
+    }
+  }
+
+  <button type="submit" [disabled]="villageForm().invalid()">Save</button>
+</form>

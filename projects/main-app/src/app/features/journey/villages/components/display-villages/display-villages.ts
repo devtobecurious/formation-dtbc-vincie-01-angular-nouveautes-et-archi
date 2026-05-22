@@ -16,7 +16,9 @@ export class DisplayVillages {
   addNewVillage(): void {
     const village: Village = {
       id: 1,
-      name: ''
+      name: '',
+      hoods: [],
+      nbPerson: 0
     };
 
     const oldVillages = this.temporalyVillages();
